@@ -25,3 +25,52 @@ const UserList = ({ users }) => (
   </ul>
 );
 ```
+
+## 2. Compound Component
+
+A way to make multiple small components work together through a centralized context.
+
+```tsx
+const TabsContext = createContext();
+
+const Tabs = ({ children }) => {
+  const [active, setActive] = useState(0);
+
+  return (
+    <TabsContext.Provider value={{ active, setActive }}>
+      {children}
+    </TabsContext.Provider>
+  );
+};
+
+Tabs.Tab = ({ index, children }) => {
+  const { active, setActive } = useContext(TabsContext);
+
+  return (
+    <button
+      style={{ color: active === index ? "currentColor" : "blue" }}
+      onClick={() => setActive(index)}
+    >
+      {children}
+    </button>
+  );
+};
+
+Tabs.Panel = ({ index, children }) => {
+  const { active } = useContext(TabsContext);
+
+  if (index !== active) return null;
+
+  return <main>{children}</main>;
+};
+
+// example of usage
+const App = () => (
+  <Tabs>
+    <Tabs.Tab index={0}>Home</Tabs.Tab>
+    <Tabs.Tab index={1}>Profile</Tabs.Tab>
+    <Tabs.Panel index={0}>This is the Home panel</Tabs.Panel>
+    <Tabs.Panel index={1}>This is the Profile panel</Tabs.Panel>
+  </Tabs>
+);
+```
