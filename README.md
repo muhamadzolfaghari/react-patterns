@@ -64,7 +64,7 @@ Tabs.Panel = ({ index, children }) => {
   return <main>{children}</main>;
 };
 
-// example of usage
+// Example of usage
 const App = () => (
   <Tabs>
     <Tabs.Tab index={0}>Home</Tabs.Tab>
@@ -73,4 +73,35 @@ const App = () => (
     <Tabs.Panel index={1}>This is the Profile panel</Tabs.Panel>
   </Tabs>
 );
+```
+
+## 3. Custom Hooks
+
+Custom hooks help separate business logic from UI components, improving reusability, maintainability, and DRY compliance.
+
+```tsx
+const useOnline = () => {
+  const [online, setOnline] = useState(navigator.onLine);
+
+  useEffect(() => {
+    const handleOnline = () => setOnline(true);
+    const handleOffline = () => setOnline(false);
+
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+  }, []);
+
+  return online;
+};
+
+// Usage
+const Status = () => {
+  const online = useOnline();
+  return <p>You are {online ? "Online" : "Offline"}</p>;
+};
 ```
